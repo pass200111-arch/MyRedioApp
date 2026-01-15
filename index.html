@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>My Radio</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<style>
+body{
+  font-family: Arial, sans-serif;
+  background:#000;
+  color:#fff;
+  text-align:center;
+  margin:0;
+  padding:0;
+}
+h2{
+  margin:12px 0;
+}
+h3{
+  color:#00ff99;
+  margin-top:22px;
+}
+audio{
+  width:94%;
+  margin:15px auto;
+  display:block;
+}
+.station{
+  width:94%;
+  margin:10px auto;
+  padding:18px;
+  background:#00ff99;
+  color:#000;
+  border-radius:14px;
+  font-size:18px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+.station span{
+  font-size:22px;
+}
+.note{
+  font-size:14px;
+  color:#aaa;
+  margin:10px;
+}
+</style>
+</head>
+
+<body>
+
+<h2>🎧 My Radio</h2>
+
+<p class="note">Tap a station, then tap ▶ on the player if needed.</p>
+
+<audio id="player" controls playsinline></audio>
+
+<h3>📰 News</h3>
+
+<div class="station" onclick="play('https://stream.live.vc.bbcmedia.co.uk/bbc_world_service')">
+  BBC World Service <span>▶</span>
+</div>
+
+<div class="station" onclick="play('https://npr-ice.streamguys1.com/live.mp3')">
+  NPR News <span>▶</span>
+</div>
+
+<h3>🎵 Music</h3>
+
+<div class="station" onclick="play('https://stream.radioparadise.com/mp3-192')">
+  Radio Paradise <span>▶</span>
+</div>
+
+<div class="station" onclick="play('https://ice1.somafm.com/groovesalad-128-mp3')">
+  SomaFM – Groove Salad <span>▶</span>
+</div>
+
+<div class="station" onclick="play('https://ice1.somafm.com/poptron-128-mp3')">
+  SomaFM – PopTron <span>▶</span>
+</div>
+
+<script>
+const player = document.getElementById("player");
+
+function play(url){
+  player.src = url;
+  player.load();
+  player.play().catch(function(){
+    alert("Tap the ▶ button on the audio player once.");
+  });
+}
+</script>
+
+</body>
+</html>
